@@ -1,14 +1,25 @@
-% section1.ctx - placeholder
+% section1.ctx — English feature showcase
 
-Here is some other text that written for english version
+\fancysubject{Modular Components & Symbols}
+
+This chapter demonstrates \Hashtag{ConTeXt AdvancedKit} components compiled from shared setups with English-specific typography, custom vector symbols, and reusable macros.
 
 \startitemgroup[Horizontal]
-\item Build 
-\item Explore 
-\item Create 
-\item Inspire 
-\item Learn 
-\item Share 
-\item Smile 
-\item Grow 
+\item Build
+\item Explore
+\item Create
+\item Inspire
+\item Learn
+\item Share
+\item Smile
+\item Grow
+\stopitemgroup
+
+\starttheorem[title={Tag-Driven Builds}]
+One clean source tree compiles into screen and print editions across multiple languages without duplicating shared layouts.
+\stoptheorem
+
+\startitemgroup[Mypoem]
+\hemistich{Clean content stays separate from design,}
+\hemistich{Shared layouts scale across every line.}
 \stopitemgroup

@@ -31,7 +31,7 @@ local sep = package.config:sub(1, 1) == "\\" and ";" or ":"
 -- Function to find the project root directory by searching
 -- upward from the starting directory until 'project.json' is found.
 local function find_project_root(start_dir)
-    local current_dir = start_dir
+    local current_dir = start_dir:gsub("\\", "/")
     while true do
         local target_file = current_dir .. "/project.json"
         local attr = lfs.attributes(target_file, "mode")

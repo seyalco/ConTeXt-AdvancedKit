@@ -3,25 +3,25 @@
 
 % TitlePage.ctx
 \setvariables[lang:title][
-  institution={ConTeXt Advanced Kit},
-  majorheading={ConTeXt Template Development},
-  minorheading={ConTeXt Advanced Kit for Users},
+  institution={ConTeXt AdvancedKit},
+  majorheading={Modular ConTeXt LMTX Publishing},
+  minorheading={Tag-driven multilingual template for authors & designers},
   title={🚀 Advanced Template 🚀},
   author_title={Author},
-  author={Your Name},  
-  link_title={Link},
-  link={Package Link},
-  date={Friday, September 29, 2025},
+  author={Your Name},
+  link_title={Repository},
+  link={seyalco/ConTeXt-AdvancedKit},
+  date={Monday, September 29, 2025},
 ]
 
 % MasterLayout.ctx
-\setvariable{lang:header}{lefttext}{Page Title}
-\setvariable{lang:footer}{righttext}{Hello}
+\setvariable{lang:header}{lefttext}{ConTeXt AdvancedKit}
+\setvariable{lang:footer}{righttext}{English Edition}
 
 % Setups.ctx
 %% General
 \setvariable{lang:document}{hyphenation}{hyphenated}
-\setvariable{lang:document}{page_number}{arabic}
+\setvariable{lang:document}{page_number}{numbers}
 \setvariable{lang:document}{language}{en}
 
 %% Horizontal Item
@@ -30,5 +30,5 @@
 
 %% Theorem
 \setvariable{lang:theorem}{text}{Theorem}
-\setvariable{lang:theorem}{numberconversion}{arabic}
+\setvariable{lang:theorem}{numberconversion}{numbers}
 

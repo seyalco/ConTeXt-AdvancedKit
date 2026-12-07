@@ -3,20 +3,20 @@
 
 %TitlePage.ctx
 \setvariables[lang:title][
-  institution={ConTeXt کیت پیشرفته},
-  majorheading={ConTeXt توسعه قالب},
-  minorheading={ConTeXt کیت پیشرفته برای استفاده کنندگان},
+  institution={کیت پیشرفته ConTeXt},
+  majorheading={توسعهٔ قالب‌های ConTeXt LMTX},
+  minorheading={ساختار ماژولار و چندزبانه برای نویسندگان و طراحان},
   title={🚀 قالب پیشرفته 🚀},
   author_title={پدیدآورنده},
-  author={اسم شما},  
-  link_title={لینک},
-  link={لینک پکیج},
+  author={نام شما},
+  link_title={مخزن پروژه},
+  link={seyalco/ConTeXt-AdvancedKit},
   date={جمعه ۴ مهر ۱۴۰۴},
 ]
 
 %MasterLayout.ctx
-\setvariable{lang:header}{lefttext}{عنوان صفحه}
-\setvariable{lang:footer}{righttext}{سلام}
+\setvariable{lang:header}{lefttext}{کیت پیشرفته ConTeXt}
+\setvariable{lang:footer}{righttext}{نسخهٔ فارسی}
 
 %Setups.ctx
 %%General

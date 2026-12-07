@@ -1,3 +1,14 @@
-% conclusion.tex - placeholder
+% conclusion.ctx — صفحهٔ پایانی همراه با نمودار معماری و بلوک چپ‌به‌راست
+
 \صفحه
-پایان...
+\عنوان‌زیبا{چرخهٔ ساخت در یک نگاه}
+
+پوشه‌های \مهم{section}، \مهم{setups} و \مهم{sources} بر اساس برچسب‌های فعال انتخاب و در پوشهٔ ایزوله کامپایل می‌شوند:
+
+\blank[small]
+\midaligned{\externalfigure[diagram1.png][width=0.86\textwidth,maxheight=0.42\textheight]}
+\blank[small]
+
+\شروع‌چپ‌چین
+Run \Important{python3 build.py -{}-watch} to rebuild only affected PDF targets on every edit.
+\پایان‌چپ‌چین

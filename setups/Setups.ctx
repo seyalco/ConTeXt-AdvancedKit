@@ -15,11 +15,11 @@
 
 % Use these environments for a major block of text whose direction is opposite
 % to the main document's flow (e.g., an English section in a Persian book).
-\definestartstop[LTR] 
-  [before={\begingroup\lefttoright},after=\endgroup]
+\definestartstop[LTR]
+  [before={\par\begingroup\setupalign[l2r]\lefttoright},after={\par\endgroup}]
 
 \definestartstop[RTL]
-   [before={\begingroup\righttoleft},after=\endgroup]
+  [before={\par\begingroup\setupalign[r2l]\righttoleft},after={\par\endgroup}]
 
 
 % ---------- General Settings ------------
@@ -59,8 +59,8 @@
   [
     align=center,  
     style=\bfc,    
-    before={\blank[big]},  
-    after={\blank[2*big]},
+    before={\blank[small]},  
+    after={\blank[medium]},
   ]
 
 % ---------- Hashtag ----------
@@ -111,18 +111,26 @@ interfaces.implement {
     direction={\getvariable{dir:itemize}{direction}},
     stopper=,
     leftmargin=5mm,
-    before=\blank[2*medium],
-    after=\blank[medium],
+    before=\blank[small],
+    after=\blank[small],
   ]
 
 % ----------Theorem Environment -----
+\define[1]\TheoremHead{\getvariable{dir:titleposition}{textdir}#1}
 \defineenumeration[theorem]
    [
     headalign=\getvariable{dir:theorem}{headalign},
-    alternative=text,
+    headcommand=\TheoremHead,
+    titlecommand=\TheoremHead,
+    alternative=top,
+    headstyle=bold,
+    headcolor=ColImportant,
+    style=normal,
     text=\getvariable{lang:theorem}{text},
     numberconversion=\getvariable{lang:theorem}{numberconversion},
     title=yes,
+    before=\blank[small],
+    after=\blank[small],
    ]
     
 % ---------- Dual-Poem Environment -----
@@ -135,8 +143,9 @@ interfaces.implement {
   ]
   [
     symbol=,
-    before={\blank[medium]\startcolor[ColImportant]},
-    after={\blank[medium]\stopcolor},
+    color=ColImportant,
+    before=\blank[small],
+    after=\blank[small],
   ]
   
  \protected\def\hemistich#1

@@ -39,9 +39,9 @@
     {\startRTL #1 \stopRTL}
 
 \protected\def\شروع‌چپ‌چین#1\پایان‌چپ‌چین%
-    {\startRTL #1 \stopRTL}
+    {\startLTR #1 \stopLTR}
     
-%%Defiined Highlight
+%%Defined Highlight
 \def\مهم{\Important}
 
 %%Fancy subject
@@ -57,12 +57,12 @@
 
 %%Theorem
 \protected\def\شروع‌قضیه#1\پایان‌قضیه%
-    {\starttheorem #1 \stoptheorem]}
+    {\starttheorem #1 \stoptheorem}
 
 %%Dual-Poem
 \protected\def\شروع‌شعر#1\پایان‌شعر
    {\startitemgroup[Mypoem]#1\stopitemgroup}
-\def\hemistich{\مصراع}
+\def\مصراع{\hemistich}
 
 
 %%Other Commons:

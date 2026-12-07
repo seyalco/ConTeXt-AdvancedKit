@@ -83,7 +83,7 @@
 
 % Set what this layer will contain
 \setlayer[InstitutionLayer][location=\getvariable{dir:titleposition}{institutionL}]
-  {\InstitutionStyle \getvariable{lang:title}{institution}}
+  {\getvariable{dir:titleposition}{textdir}\InstitutionStyle \getvariable{lang:title}{institution}}
 
 % ===========================================================
 % LAYER: Major & Minor headings
@@ -96,13 +96,13 @@
 \setlayer
   [HeadingsLayer]
   [location=\getvariable{dir:titleposition}{headingsL}]
-  {\MajorHeadingStyle\getvariable{lang:title}{majorheading}}
+  {\getvariable{dir:titleposition}{textdir}\MajorHeadingStyle\getvariable{lang:title}{majorheading}}
 
 \setlayer
   [HeadingsLayer]
   [location=\getvariable{dir:titleposition}{headingsL},
    y={\getvariable{dir:titleposition}{headingsY} + \lineheight}]
-  {\MinorHeadingStyle\getvariable{lang:title}{minorheading}}
+  {\getvariable{dir:titleposition}{textdir}\MinorHeadingStyle\getvariable{lang:title}{minorheading}}
 
 % ===========================================================
 % LAYER: Main title inside frame
@@ -137,12 +137,12 @@
   [location=\getvariable{dir:titleposition}{titleL}]
     {
       \CoverTitleFrame{
-        \color[MainTitleText]{\TitleStyle{\getvariable{lang:title}{title}}}
+        \getvariable{dir:titleposition}{textdir}\color[MainTitleText]{\TitleStyle{\getvariable{lang:title}{title}}}
       }
     }
 
 % ===========================================================
-% LAYER: Author name (left) and Link (right)
+% LAYER: Author name and Repository Link
 % ===========================================================
 \definelayer
   [AuthorLayer]
@@ -151,18 +151,14 @@
    ]
 
 \setlayer[AuthorLayer][location=\getvariable{dir:titleposition}{authorL}]
-  {\startcolumns[n=2,distance=0.5\makeupwidth,balance=no]
-     % Left column: Author label + name
-     \setupalign[left]
-     {\AuthorLabelStyle \getvariable{lang:title}{author_title}} \par
-     {\AuthorNameStyle \getvariable{lang:title}{author}}
-
-     % Right column: Link label + value
-     \column
-     \setupalign[right]
-     {\AuthorLabelStyle \getvariable{lang:title}{link_title}} \par
-     {\AuthorNameStyle \getvariable{lang:title}{link}}
-   \stopcolumns}
+  {\hbox to 0.86\paperwidth{\getvariable{dir:titleposition}{textdir}%
+     \framed[width=0.42\paperwidth,frame=off,offset=none,align={\getvariable{dir:document}{direction},\getvariable{dir:titleposition}{authorCol1Align}}]{%
+       {\AuthorLabelStyle \getvariable{lang:title}{author_title}}\crlf
+       {\AuthorNameStyle \getvariable{lang:title}{author}}}%
+     \hfil
+     \framed[width=0.42\paperwidth,frame=off,offset=none,align={\getvariable{dir:document}{direction},\getvariable{dir:titleposition}{authorCol2Align}}]{%
+       {\AuthorLabelStyle \getvariable{lang:title}{link_title}}\crlf
+       {\AuthorNameStyle \getvariable{lang:title}{link}}}}}
 
 % ===========================================================
 % LAYER: Date
@@ -174,7 +170,7 @@
    ]
 
 \setlayer[DateLayer][location=\getvariable{dir:titleposition}{dateL}]
-  {\DateStyle \getvariable{lang:title}{date}}
+  {\getvariable{dir:titleposition}{textdir}\DateStyle \getvariable{lang:title}{date}}
 
 % ===========================================================
 % 5. Final Cover Page

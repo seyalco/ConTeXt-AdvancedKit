@@ -274,6 +274,24 @@ class ProjectTests(unittest.TestCase):
                     any(f"FontCollection/{other}/" in path for path in font_paths)
                 )
 
+    def test_shipped_templates_and_assets_have_valid_invariants(self):
+        master = (ROOT / "setups/MasterLayout.ctx").read_text(encoding="utf-8")
+        self.assertIn(r"\userpagenumber", master)
+        en_vars = (ROOT / "setups/en/Lang-Vars.ctx").read_text(encoding="utf-8")
+        self.assertIn("{page_number}{numbers}", en_vars)
+        self.assertIn("{numberconversion}{numbers}", en_vars)
+        self.assertNotIn("{page_number}{arabic}", en_vars)
+        fa_aliases = (ROOT / "setups/fa/To-Language.ctx").read_text(encoding="utf-8")
+        self.assertIn(r"\startLTR #1 \stopLTR", fa_aliases)
+        self.assertIn(r"\def\مصراع{\hemistich}", fa_aliases)
+        self.assertNotIn(r"\stoptheorem]", fa_aliases)
+        features = (ROOT / "sources/FontCollection/FontFeatures.ctx").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("[EnglishLora]", features)
+        diagram = (ROOT / "sources/Images/diagram1.png").read_bytes()
+        self.assertTrue(diagram.startswith(b"\x89PNG\r\n\x1a\n"))
+
 
 class CommandTests(unittest.TestCase):
     def test_interactive_prepare_reprompts_and_selects_a_target(self):

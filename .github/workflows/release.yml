@@ -1,0 +1,151 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "**.md"
+  workflow_dispatch:
+    inputs:
+      release_type:
+        description: Version bump for this release
+        type: choice
+        required: true
+        options:
+          - patch
+          - minor
+          - major
+        default: minor
+
+permissions:
+  contents: write
+
+concurrency:
+  group: context-advancedkit-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Python unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Cache ConTeXt LMTX installation
+        id: cache-lmtx
+        uses: actions/cache@v4
+        with:
+          path: ~/context-lmtx
+          key: context-lmtx-linux-64-v1
+
+      - name: Install ConTeXt LMTX (when cache misses)
+        if: steps.cache-lmtx.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p ~/context-lmtx
+          cd ~/context-lmtx
+          curl -fsSL https://lmtx.pragma-ade.com/install-lmtx/context-linux-64.zip -o context-linux-64.zip
+          unzip -q -o context-linux-64.zip
+          rm -f context-linux-64.zip
+          sh ./install.sh
+
+      - name: Compile all 4 sample PDFs
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/context-lmtx/tex/texmf-linux-64/bin:$PATH"
+          python3 build.py --all
+          for target in en-screen en-printed fa-screen fa-printed; do
+            pdf="outputs/advanced-${target}.pdf"
+            test -s "$pdf"
+            head -c 5 "$pdf" | grep -qx '%PDF-'
+            if grep -iE 'checking > char .* missing|fatal error|undefined control sequence' ".build/${target}/compile.log"; then
+              echo "Detected typography or TeX error in ${target} compile.log" >&2
+              exit 1
+            fi
+          done
+
+      - name: Compute semantic version
+        id: version
+        env:
+          BUMP: ${{ github.event.inputs.release_type }}
+        run: |
+          set -euo pipefail
+          last="$(git tag -l 'v*' --sort=-v:refname | head -n1 || true)"
+          if [ -z "$last" ]; then
+            echo "version=v1.0.0" >> "$GITHUB_OUTPUT"
+            echo "First release: v1.0.0"
+            exit 0
+          fi
+
+          base="${last#v}"
+          major=0; minor=0; patch=0
+          IFS=. read -r major minor patch <<< "$base"
+          major="${major:-0}"; minor="${minor:-0}"; patch="${patch:-0}"
+
+          bump="${BUMP:-patch}"
+          if [ -z "$BUMP" ]; then
+            log="$(git log "$last..HEAD" --pretty=%s%b)"
+            if printf '%s\n' "$log" | grep -qE '^[a-zA-Z]+(\([^)]*\))?!:|BREAKING CHANGE'; then
+              bump=major
+            elif printf '%s\n' "$log" | grep -qE '^feat(\([^)]*\))?:'; then
+              bump=minor
+            fi
+          fi
+
+          case "$bump" in
+            major) major=$((major + 1)); minor=0; patch=0 ;;
+            minor) minor=$((minor + 1)); patch=0 ;;
+            *)     patch=$((patch + 1)) ;;
+          esac
+
+          version="v$major.$minor.$patch"
+          while git tag -l "$version" | grep -q .; do
+            patch=$((patch + 1))
+            version="v$major.$minor.$patch"
+          done
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "$last -> $version (bump: $bump)"
+
+      - name: Package clean starter kit archives and sample PDFs
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist-release
+          pkg="ConTeXt-AdvancedKit-${VERSION}"
+          git archive --format=tar --prefix="${pkg}/" HEAD | tar -x -C dist-release
+          (cd dist-release && zip -rq "${pkg}.zip" "${pkg}")
+          tar -C dist-release -czf "dist-release/${pkg}.tar.gz" "${pkg}"
+          rm -rf "dist-release/${pkg}"
+          cp outputs/advanced-*.pdf dist-release/
+          (cd dist-release && sha256sum ./*.zip ./*.tar.gz ./*.pdf > checksums.txt)
+          ls -lh dist-release
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            echo "Release $VERSION already exists; skipping."
+            exit 0
+          fi
+          gh release create "$VERSION" \
+            dist-release/*.zip \
+            dist-release/*.tar.gz \
+            dist-release/*.pdf \
+            dist-release/checksums.txt \
+            --target "$GITHUB_SHA" \
+            --title "ConTeXt AdvancedKit $VERSION" \
+            --generate-notes
+          echo "Published $VERSION"

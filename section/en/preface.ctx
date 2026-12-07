@@ -1,15 +1,14 @@
-% preface.ctx - placeholder
+% preface.ctx — English preface sample
 
 \fancysubject{Preface 📖🚀}
 
 Hello dear friend! 👋
 
-This is a short sample preface for testing the \ConTeXt\ 📦 template.  
-In this project, we use emoji fonts like 😀😍🌍 to make the text more fun and visually engaging.  
-We hope this \Important{template} will be an enjoyable ✨ and inspiring 💡 experience for you.
+This is a short sample preface for testing the \ConTeXt\ 📦 template.
+In this project, we use color emoji fallbacks like 😀😍🌍 alongside variable fonts to keep typography crisp and expressive.
+We hope this \Important{template} will be an enjoyable ✨ and inspiring 💡 starting point for your books and documents.
 
-Wishing you success 🌟  
+Wishing you success 🌟\\
 The Development Team ❤️
 
 \page
-

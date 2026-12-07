@@ -67,6 +67,13 @@
    kern=no, % Avoids conflict with 'curs' feature in complex Arabic scripts.
    ] 
 
+% Standard OpenType features for Latin/English serif fonts (e.g. Lora)
+\definefontfeature [EnglishLora]
+  [default]
+  [kern=yes,
+   liga=yes,
+   tlig=yes]
+
 
    
    

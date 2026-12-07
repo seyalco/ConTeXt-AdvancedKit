@@ -4,7 +4,8 @@
 %TitlePage.ctx
 \setvariables
   [dir:titleposition]
-  [institutionX=0.93\paperwidth,
+  [textdir=\righttoleft,
+   institutionX=0.93\paperwidth,
    institutionY=0.1\paperheight,
    institutionL=left,
    headingsX=0.93\paperwidth,
@@ -16,6 +17,8 @@
    authorX=0.5\paperwidth,
    authorY=0.75\paperheight,
    authorL=middle,
+   authorCol1Align=flushleft,
+   authorCol2Align=flushright,
    dateX=0.1\paperwidth,
    dateY=0.9\paperheight,
    dateL=right,

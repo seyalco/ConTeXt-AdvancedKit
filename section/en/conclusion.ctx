@@ -1,1 +1,12 @@
-% conclusion.tex - placeholder
+% conclusion.ctx — English closing page with embedded diagram
+
+\page
+\fancysubject{How Everything Connects}
+
+Every file in \Important{section/}, \Important{setups/}, and \Important{sources/} is resolved cleanly by active tags before \ConTeXt\ compiles the final PDF:
+
+\blank[small]
+\midaligned{\externalfigure[diagram1.png][width=0.86\textwidth,maxheight=0.42\textheight]}
+\blank[small]
+
+Edit any chapter and run \Important{python3 build.py -{}-watch} to rebuild only the affected outputs automatically. ✨

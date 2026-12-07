@@ -54,7 +54,7 @@
    color=ColHeader,]
 
 \setuplayouttext[header][text]
-  [lefttext={\getvariable{lang:header}{lefttext}}]
+  [lefttext={\getvariable{dir:titleposition}{textdir}\getvariable{lang:header}{lefttext}}]
 
 % ----- Footer -----
 \setupfooter
@@ -62,7 +62,7 @@
    color=ColFooter,]
 
 \setuplayouttext[footer][text]
-[middletext={\pagenumber},
+[middletext={\userpagenumber},
  righttext={\getvariable{lang:footer}{righttext}}]
 
 % ========================

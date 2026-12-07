@@ -39,8 +39,8 @@
       lf=SansLight     sa \getvariable{fontsetup}{scale},
       tf=SansRegular   sa \getvariable{fontsetup}{scale},
       md=SansMedium    sa \getvariable{fontsetup}{scale},
-     % sb=SansSemiBold  sa \getvariable{fontsetup}{scale},
-      bf=SansSemiBold      sa \getvariable{fontsetup}{scale},
+      sb=SansSemiBold  sa \getvariable{fontsetup}{scale},
+      bf=SansBold      sa \getvariable{fontsetup}{scale},
       eb=SansExtraBold sa \getvariable{fontsetup}{scale},
       bl=SansBlack     sa \getvariable{fontsetup}{scale},
     ]
@@ -52,7 +52,7 @@
 \stoptypescript
 
 % ----- APPLY BODY FONT -----
-\setupbodyfont[alansans]
+\setupbodyfont[alansans,ss]
 
 %========== 2. Other Fonts ==========%
 % Definition of other fonts used in the text:

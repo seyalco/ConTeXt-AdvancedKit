@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    name: Unit Tests & Real ConTeXt LMTX PDF Build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Python unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Cache ConTeXt LMTX installation
+        id: cache-lmtx
+        uses: actions/cache@v4
+        with:
+          path: ~/context-lmtx
+          key: context-lmtx-linux-64-v1
+
+      - name: Install ConTeXt LMTX (when cache misses)
+        if: steps.cache-lmtx.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p ~/context-lmtx
+          cd ~/context-lmtx
+          curl -fsSL https://lmtx.pragma-ade.com/install-lmtx/context-linux-64.zip -o context-linux-64.zip
+          unzip -q -o context-linux-64.zip
+          rm -f context-linux-64.zip
+          sh ./install.sh
+
+      - name: Compile all 4 PDF editions and verify outputs
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/context-lmtx/tex/texmf-linux-64/bin:$PATH"
+          context --version
+          python3 build.py --all
+          for target in en-screen en-printed fa-screen fa-printed; do
+            pdf="outputs/advanced-${target}.pdf"
+            test -s "$pdf"
+            head -c 5 "$pdf" | grep -qx '%PDF-'
+            if grep -iE 'checking > char .* missing|fatal error|undefined control sequence' ".build/${target}/compile.log"; then
+              echo "Detected typography or TeX error in ${target} compile.log" >&2
+              exit 1
+            fi
+          done
+          ls -lh outputs/
+
+      - name: Upload compiled sample PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: compiled-pdfs
+          path: outputs/*.pdf
+          retention-days: 14
