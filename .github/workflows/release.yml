@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths-ignore:
       - "docs/**"
+      - "site/**"
       - "**.md"
   workflow_dispatch:
     inputs:
@@ -115,7 +116,7 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "$last -> $version (bump: $bump)"
 
-      - name: Package clean starter kit archives and sample PDFs
+      - name: Package clean starter kit archives and sample PDFs bundle
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
@@ -123,9 +124,19 @@ jobs:
           mkdir -p dist-release
           pkg="ConTeXt-AdvancedKit-${VERSION}"
           git archive --format=tar --prefix="${pkg}/" HEAD | tar -x -C dist-release
+          rm -rf "dist-release/${pkg}/site"
           (cd dist-release && zip -rq "${pkg}.zip" "${pkg}")
           tar -C dist-release -czf "dist-release/${pkg}.tar.gz" "${pkg}"
           rm -rf "dist-release/${pkg}"
+
+          # Bundle all 4 compiled sample PDFs into one convenient ZIP for readers
+          pdf_pkg="ConTeXt-AdvancedKit-${VERSION}-sample-pdfs"
+          mkdir -p "dist-release/${pdf_pkg}"
+          cp outputs/advanced-*.pdf "dist-release/${pdf_pkg}/"
+          (cd dist-release && zip -rq "${pdf_pkg}.zip" "${pdf_pkg}")
+          rm -rf "dist-release/${pdf_pkg}"
+
+          # Also attach individual PDFs for direct one-click preview
           cp outputs/advanced-*.pdf dist-release/
           (cd dist-release && sha256sum ./*.zip ./*.tar.gz ./*.pdf > checksums.txt)
           ls -lh dist-release

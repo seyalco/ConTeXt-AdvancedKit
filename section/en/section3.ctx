@@ -1,0 +1,22 @@
+% section3.ctx — Chapter 3: Mathematics, Theorems & Verse
+
+\chapter{Theorems, Equations & Classical Verse}
+
+Structured academic and literary publications combine numbered theorems, crisp mathematical typesetting, and balanced dual-column verse within the same document grammar.
+
+\starttheorem[title={Canonical Page Proportion}]
+For any classical book grid whose margin harmony follows the golden ratio $\varphi$, the positive fixed point satisfies:
+\startformula
+\varphi = \frac{1 + \sqrt{5}}{2} \approx 1.61803, \qquad \varphi^{2} = \varphi + 1.
+\stopformula
+By isolating paper dimensions in tag-specific \Important{Size.ctx} files, both screen slides (S4) and pocket books (A5) preserve readable line measures automatically.
+\stoptheorem
+
+\section{Dual-Column Verse}
+
+\startitemgroup[Mypoem]
+\hemistich{Clean content stays separate from design,}
+\hemistich{Shared layouts scale across every line.}
+\hemistich{One source tree speaks in every tongue,}
+\hemistich{With crisp typography cleanly spun.}
+\stopitemgroup

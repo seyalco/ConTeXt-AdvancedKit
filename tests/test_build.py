@@ -239,7 +239,7 @@ class ProjectTests(unittest.TestCase):
                 language = "fa" if "fa" in tags else "en"
                 theme = "printed" if "printed" in tags else "screen"
                 size = "a5" if "a5" in tags else "s4"
-                for name in ["preface", "section1", "conclusion"]:
+                for name in ["preface", "section1", "section2", "section3", "conclusion"]:
                     self.assertEqual(
                         selected[Path(f"section/{name}.ctx")],
                         ROOT / f"section/{language}/{name}.ctx",
@@ -291,6 +291,11 @@ class ProjectTests(unittest.TestCase):
         self.assertIn("[EnglishLora]", features)
         diagram = (ROOT / "sources/Images/diagram1.png").read_bytes()
         self.assertTrue(diagram.startswith(b"\x89PNG\r\n\x1a\n"))
+        specimen = (ROOT / "sources/Images/typography-specimen.png").read_bytes()
+        self.assertTrue(specimen.startswith(b"\x89PNG\r\n\x1a\n"))
+        self.assertTrue((ROOT / ".alpconfig").is_file())
+        logs = sorted((ROOT / "design-log").rglob("*.log"))
+        self.assertGreaterEqual(len(logs), 7)
 
 
 class CommandTests(unittest.TestCase):

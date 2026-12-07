@@ -1,0 +1,19 @@
+# ==============================================================================
+# ASSET LEDGER PROTOCOL (ALP) - ASSET LOG
+# ==============================================================================
+TARGET_RAW_PATH: sources/FontCollection/en/Alan_Sans/m-AlanSans-VariableFont_wght.ttf
+TARGET_EXPORT_PATH: sources/FontCollection/en/Alan_Sans/m-AlanSans-VariableFont_wght.ttf
+LAST_APPROVER: @seyalco
+
+# ==============================================================================
+# VERSION HISTORY
+# ==============================================================================
+
+[VERSION: 1]
+DATE: 2026-12-07 16:00:00 UTC
+AUTHOR: @seyalco (ConTeXt AdvancedKit Maintainers)
+RAW_SHA256: dcee0a6f9b30469774e733d4f32ff64f64967278b4cb3d9e8119be21adc78d31
+EXPORT_SHA256: dcee0a6f9b30469774e733d4f32ff64f64967278b4cb3d9e8119be21adc78d31
+RAW_URL: dropbox:context-advancedkit/raw/sources/FontCollection/en/Alan_Sans/m-AlanSans-VariableFont_wght.ttf
+EXPORT_URL: s3:context-advancedkit/exported/sources/FontCollection/en/Alan_Sans/m-AlanSans-VariableFont_wght.ttf
+NOTE: Alan Sans variable weight font (OFL) for English dark screen S4 edition.

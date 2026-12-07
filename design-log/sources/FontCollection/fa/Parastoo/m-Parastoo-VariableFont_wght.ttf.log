@@ -1,0 +1,19 @@
+# ==============================================================================
+# ASSET LEDGER PROTOCOL (ALP) - ASSET LOG
+# ==============================================================================
+TARGET_RAW_PATH: sources/FontCollection/fa/Parastoo/m-Parastoo-VariableFont_wght.ttf
+TARGET_EXPORT_PATH: sources/FontCollection/fa/Parastoo/m-Parastoo-VariableFont_wght.ttf
+LAST_APPROVER: @seyalco
+
+# ==============================================================================
+# VERSION HISTORY
+# ==============================================================================
+
+[VERSION: 1]
+DATE: 2026-12-07 16:00:00 UTC
+AUTHOR: @seyalco (ConTeXt AdvancedKit Maintainers)
+RAW_SHA256: 467cfed06edd69bfd64abb1a5d0a686bec9fd16c7b32228635a46c6841ed0361
+EXPORT_SHA256: 467cfed06edd69bfd64abb1a5d0a686bec9fd16c7b32228635a46c6841ed0361
+RAW_URL: dropbox:context-advancedkit/raw/sources/FontCollection/fa/Parastoo/m-Parastoo-VariableFont_wght.ttf
+EXPORT_URL: s3:context-advancedkit/exported/sources/FontCollection/fa/Parastoo/m-Parastoo-VariableFont_wght.ttf
+NOTE: Parastoo Persian variable serif font (OFL) for Persian print A5 edition.

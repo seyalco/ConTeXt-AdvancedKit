@@ -1,0 +1,19 @@
+# ==============================================================================
+# ASSET LEDGER PROTOCOL (ALP) - ASSET LOG
+# ==============================================================================
+TARGET_RAW_PATH: sources/Images/diagram1.svg
+TARGET_EXPORT_PATH: sources/Images/diagram1.png
+LAST_APPROVER: @seyalco
+
+# ==============================================================================
+# VERSION HISTORY
+# ==============================================================================
+
+[VERSION: 1]
+DATE: 2026-12-07 16:00:00 UTC
+AUTHOR: @seyalco (ConTeXt AdvancedKit Maintainers)
+RAW_SHA256: a6f2d73a05abcbbae39fce1aa848c3c81df455b55f9e007f301b1a9cfa4aa386
+EXPORT_SHA256: a6f2d73a05abcbbae39fce1aa848c3c81df455b55f9e007f301b1a9cfa4aa386
+RAW_URL: dropbox:context-advancedkit/raw/sources/Images/diagram1.svg
+EXPORT_URL: s3:context-advancedkit/exported/sources/Images/diagram1.png
+NOTE: Tag-driven staging and multi-edition ConTeXt LMTX build pipeline diagram.

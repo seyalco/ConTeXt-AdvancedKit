@@ -1,16 +1,19 @@
 # ConTeXt AdvancedKit
 
 [![CI](https://github.com/seyalco/ConTeXt-AdvancedKit/actions/workflows/ci.yml/badge.svg)](https://github.com/seyalco/ConTeXt-AdvancedKit/actions/workflows/ci.yml)
+[![Docs](https://github.com/seyalco/ConTeXt-AdvancedKit/actions/workflows/pages.yml/badge.svg)](https://seyalco.github.io/ConTeXt-AdvancedKit/)
 [![Latest Release](https://img.shields.io/github/v/release/seyalco/ConTeXt-AdvancedKit)](https://github.com/seyalco/ConTeXt-AdvancedKit/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Engine: ConTeXt LMTX](https://img.shields.io/badge/Engine-ConTeXt%20LMTX-4A993B.svg)](https://wiki.contextgarden.net/)
+[![Asset Ledger: git alp](https://img.shields.io/badge/Assets-git%20alp-4A993B.svg)](https://seyalco.github.io/Asset-Ledger-Protocol/)
+
+📚 **Documentation Website:** **[seyalco.github.io/ConTeXt-AdvancedKit](https://seyalco.github.io/ConTeXt-AdvancedKit/)**
 
 **Write once, publish in every language and format.**
-**ConTeXt AdvancedKit** is a ready-to-use **ConTeXt LMTX** book & document starter kit for producing publication-grade **English (LTR)** and **Persian (RTL)** PDFs — complete with variable fonts, color emoji, custom vector symbols, dark screen slides, and print-ready A5 layouts from one clean source tree.
+**ConTeXt AdvancedKit** is a ready-to-use **ConTeXt LMTX** book & document starter kit for producing publication-grade **English (LTR)** and **Persian (RTL)** PDFs — complete with interactive Table of Contents, styled tables, numbered diagrams, equations, dual-column verse, BibTeX references, variable fonts, color emoji, and **[`git alp`](https://seyalco.github.io/Asset-Ledger-Protocol/)** binary asset ledgers.
 
 ![ConTeXt AdvancedKit — 4 compiled PDF editions: English & Persian, Screen & Print](docs/assets/preview-showcase.png)
 
-> Want to preview the real compiled PDFs before installing anything? Grab them directly from **[GitHub Releases](https://github.com/seyalco/ConTeXt-AdvancedKit/releases/latest)**.
+> Want to inspect the real compiled PDFs before installing anything? Download **`ConTeXt-AdvancedKit-*-sample-pdfs.zip`** (or individual PDFs) directly from **[GitHub Releases](https://github.com/seyalco/ConTeXt-AdvancedKit/releases/latest)**.
 
 ---
 
@@ -79,11 +82,12 @@ python3 build.py --target fa-screen --watch
 
 ---
 
-## Technical Documentation
+## Technical Documentation & Website
 
-All deep technical details live separately under **[`docs/`](docs/README.md)** so this page stays clean and easy to scan:
+Read the full interactive documentation at **[seyalco.github.io/ConTeXt-AdvancedKit](https://seyalco.github.io/ConTeXt-AdvancedKit/)** or browse the Markdown guides under **[`docs/`](docs/README.md)**:
 
 - **[Architecture & Tag Resolution](docs/architecture.md)** — How shared folders, tag subfolders (`fa/`, `fa-printed/`, `a5/`), isolated `.build/` staging, and portable font loading work.
+- **[Binary Assets with `git alp`](docs/asset-ledger-alp.md)** — Keep Git history fast and bloat-free by tracking third-party fonts, layered `.kra`/`.xcf` illustrations, and figures via cryptographic `SHA-256` ledgers in `design-log/`.
 - **[CLI, Watch Mode & Automation](docs/cli-and-automation.md)** — Full `build.py` command flags (`--tags`, `--prepare`, `--list`, `--context`), manual debugging, and unit tests.
 - **[Customization Guide](docs/customization.md)** — Adding new languages, color themes, paper sizes, variable fonts, symbols, and localized macro aliases.
 - **[Migration Guide](docs/migration.md)** — Upgrading from earlier `Generate-*.py` scripts or `section-fa/` folder layouts.

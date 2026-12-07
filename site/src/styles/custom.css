@@ -1,0 +1,18 @@
+:root {
+  --sl-color-accent-low: #17273b;
+  --sl-color-accent: #2c6ea4;
+  --sl-color-accent-high: #9acbf0;
+}
+
+:root[data-theme="light"] {
+  --sl-color-accent-low: #e4f0fa;
+  --sl-color-accent: #225c8c;
+  --sl-color-accent-high: #143652;
+}
+
+.showcase-banner {
+  border-radius: 14px;
+  border: 1px solid var(--sl-color-gray-5);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  margin: 1.5rem 0;
+}

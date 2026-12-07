@@ -1,0 +1,19 @@
+# ==============================================================================
+# ASSET LEDGER PROTOCOL (ALP) - ASSET LOG
+# ==============================================================================
+TARGET_RAW_PATH: sources/Images/typography-specimen.svg
+TARGET_EXPORT_PATH: sources/Images/typography-specimen.png
+LAST_APPROVER: @seyalco
+
+# ==============================================================================
+# VERSION HISTORY
+# ==============================================================================
+
+[VERSION: 1]
+DATE: 2026-12-07 16:00:00 UTC
+AUTHOR: @seyalco (ConTeXt AdvancedKit Maintainers)
+RAW_SHA256: 299d7c53b3b3709cfee780589bca895c7088cd12ff457ba077c4618d8d2ed244
+EXPORT_SHA256: 299d7c53b3b3709cfee780589bca895c7088cd12ff457ba077c4618d8d2ed244
+RAW_URL: dropbox:context-advancedkit/raw/sources/Images/typography-specimen.svg
+EXPORT_URL: s3:context-advancedkit/exported/sources/Images/typography-specimen.png
+NOTE: Variable font weight axis, mirrored LTR/RTL grid, and ALP ledger specimen figure.

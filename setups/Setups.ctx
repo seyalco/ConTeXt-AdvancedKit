@@ -24,7 +24,9 @@
 
 % ---------- General Settings ------------
 \setupinteraction
-    [state=start]
+    [state=start,
+     color=ColHeader,
+     contrastcolor=ColHeader]
 
 \setuppapersize
     [\getvariable{size:paper}{papersize}]
@@ -148,9 +150,72 @@ interfaces.implement {
     after=\blank[small],
   ]
   
- \protected\def\hemistich#1
-   {\startitem #1\stopitem}
-  
+\protected\def\hemistich#1
+  {\startitem #1\stopitem}
+
+% ---------- Callout Box Environment -----
+\defineframedtext[Callout]
+  [
+    width=\textwidth,
+    background=color,
+    backgroundcolor=ColCardBg,
+    frame=off,
+    leftframe=on,
+    rightframe=on,
+    rulethickness=2pt,
+    framecolor=ColCardBorder,
+    offset=0.6em,
+    before=\blank[small],
+    after=\blank[small],
+  ]
+
+% ---------- Captions, Floats & Table of Contents -----
+\setuplabeltext[en][figure=Figure~,table=Table~]
+\setuplabeltext[fa][figure=شکل~,table=جدول~]
+
+\setupcaptions
+  [
+    way=bytext,
+    prefix=no,
+    numberconversion=\getvariable{lang:document}{page_number},
+    headstyle=bold,
+    style=small,
+    color=ColHeader,
+    align=middle,
+  ]
+\setupcaption[figure][way=bytext,prefix=no,numberconversion=\getvariable{lang:document}{page_number}]
+\setupcaption[table][way=bytext,prefix=no,numberconversion=\getvariable{lang:document}{page_number}]
+
+\setuphead[chapter]
+  [
+    page=yes,
+    align=center,
+    style=\bfc,
+    number=no,
+    before={\blank[small]},
+    after={\blank[medium]},
+  ]
+
+\setuphead[section]
+  [
+    style=\bfa,
+    color=ColHeader,
+    number=no,
+    before={\blank[medium]},
+    after={\blank[small]},
+  ]
+
+\setupcombinedlist[content]
+  [
+    list={chapter},
+    alternative=b,
+    interaction=all,
+    pagenumber=yes,
+  ]
+
+\setupTABLE[option=stretch,framecolor=ColCardBorder,rulethickness=0.5pt,offset=0.35em,style=\tfx]
+\setupTABLE[row][1][background=color,backgroundcolor=ColTableHeader,style=\bfx,color=ColHeader]
+
 % =========================================
 % END OF FILE
 % =========================================

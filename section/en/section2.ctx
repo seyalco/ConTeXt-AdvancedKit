@@ -1,0 +1,17 @@
+% section2.ctx — Chapter 2: Figures, Grids & Visual Assets
+
+\chapter{Visuals, Diagrams & Asset Integrity}
+
+Technical books depend on crisp diagrams and figures. As illustrated in \in{Figure}[fig:pipeline], \Important{build.py} resolves only the active tag variants into an isolated staging directory before invoking \ConTeXt\ LMTX.
+
+\placefigure[here][fig:pipeline]{Tag-driven staging and multi-edition PDF build pipeline.}{
+  \externalfigure[diagram1.png][width=0.88\textwidth,maxheight=0.36\textheight]
+}
+
+\startCallout
+\bf Design Principle:\quad Keep author prose strictly separate from layout setups and third-party binaries. Figures like \in{Figure}[fig:specimen] adapt automatically across dark screen slides and print A5 spreads.
+\stopCallout
+
+\placefigure[here][fig:specimen]{Variable weight axis, mirrored LTR/RTL page geometry, and ALP ledger integrity.}{
+  \externalfigure[typography-specimen.png][width=0.88\textwidth,maxheight=0.36\textheight]
+}

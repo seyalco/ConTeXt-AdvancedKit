@@ -1,3 +1,8 @@
-% Bibliography.ctx Placeholder
+% =========================================
+% File: Bibliography.ctx
+% Purpose: Load BibTeX dataset and APA citation style
+% =========================================
 
-%\input{refs.bib}
+\usebtxdataset[default][refs.bib]
+\usebtxdefinitions[apa]
+\setupbtx[dataset=default]

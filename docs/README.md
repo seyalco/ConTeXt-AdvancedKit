@@ -9,6 +9,7 @@ If you just want to compile your first PDFs right away, start with the **[Quick 
 | Guide | What you will find |
 | --- | --- |
 | [**Architecture & Tag Resolution**](architecture.md) | Component-local tag folders, precedence & tie-breaking rules, isolated `.build/` staging, `PathList.ctx`, font loading, and symbol macros. |
+| [**Binary Assets with `git alp`**](asset-ledger-alp.md) | Tracking third-party fonts, diagrams, and layered artwork via cryptographic `SHA-256` ledgers in `design-log/` with zero Git LFS bloat. |
 | [**CLI, Watch Mode & Automation**](cli-and-automation.md) | Complete reference for `build.py` flags (`--all`, `--target`, `--tags`, `--watch`, `--prepare`, `--list`), manual compilation, and CI/CD pipelines. |
 | [**Customization Guide**](customization.md) | How to add new languages, color themes, paper sizes, variable fonts, color emoji fallbacks, and localized TeX macro aliases. |
 | [**Migration Guide**](migration.md) | Upgrading projects from older `Generate-Outputs.py` / `Generate-LoadPath.py` and `section-fa/` layouts. |

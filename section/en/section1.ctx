@@ -1,25 +1,26 @@
-% section1.ctx — English feature showcase
+% section1.ctx — Chapter 1: Editions, Typography & Symbols
 
-\fancysubject{Modular Components & Symbols}
+\chapter{Multilingual Typography & Editions}
 
-This chapter demonstrates \Hashtag{ConTeXt AdvancedKit} components compiled from shared setups with English-specific typography, custom vector symbols, and reusable macros.
+A single source tree produces four distinct publication targets without duplicating layout code. Tag folders such as \Hashtag{en}, \Hashtag{fa}, \Hashtag{screen}, and \Hashtag{printed} isolate only what truly differs across editions.
+
+\placetable[here][tab:editions]{Four ready-to-publish editions compiled from one repository.}{
+\bTABLE[option=stretch]
+  \bTR \bTH Target \eTH \bTH Language \eTH \bTH Size \eTH \bTH Typeface \eTH \bTH Palette \eTH \eTR
+  \bTR \bTD \bf en-screen \eTD \bTD English (LTR) \eTD \bTD S4 \eTD \bTD Alan Sans \eTD \bTD Dark RGB \eTD \eTR
+  \bTR \bTD \bf en-printed \eTD \bTD English (LTR) \eTD \bTD A5 \eTD \bTD Lora Serif \eTD \bTD Print CMYK \eTD \eTR
+  \bTR \bTD \bf fa-screen \eTD \bTD Persian (RTL) \eTD \bTD S4 \eTD \bTD Vazirmatn \eTD \bTD Dark RGB \eTD \eTR
+  \bTR \bTD \bf fa-printed \eTD \bTD Persian (RTL) \eTD \bTD A5 \eTD \bTD Parastoo \eTD \bTD Print CMYK \eTD \eTR
+\eTABLE
+}
+
+Custom SVG symbols integrate cleanly alongside text and lists:
 
 \startitemgroup[Horizontal]
-\item Build
-\item Explore
-\item Create
-\item Inspire
-\item Learn
-\item Share
-\item Smile
-\item Grow
-\stopitemgroup
-
-\starttheorem[title={Tag-Driven Builds}]
-One clean source tree compiles into screen and print editions across multiple languages without duplicating shared layouts.
-\stoptheorem
-
-\startitemgroup[Mypoem]
-\hemistich{Clean content stays separate from design,}
-\hemistich{Shared layouts scale across every line.}
+\item Modular
+\item Multilingual
+\item Portable
+\item Deterministic
+\item Inspectable
+\item Reproducible
 \stopitemgroup

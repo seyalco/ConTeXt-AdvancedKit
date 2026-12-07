@@ -1,12 +1,15 @@
-% conclusion.ctx — English closing page with embedded diagram
+% conclusion.ctx — Closing Chapter: Asset Ledger Protocol & References
 
-\page
-\fancysubject{How Everything Connects}
+\chapter{Binary Assets with git alp & References}
 
-Every file in \Important{section/}, \Important{setups/}, and \Important{sources/} is resolved cleanly by active tags before \ConTeXt\ compiles the final PDF:
+Large binary files — layered illustrations (\Important{.kra}, \Important{.xcf}), high-resolution photographs, and third-party font families — quickly bloat ordinary Git repositories. \Important{ConTeXt AdvancedKit} integrates the \Important{Asset Ledger Protocol (git alp)} \cite[seyalco2026alp] so Git tracks only tiny plain-text ledgers in \Important{design-log/}, while verifying every binary via \Important{SHA-256}.
 
-\blank[small]
-\midaligned{\externalfigure[diagram1.png][width=0.86\textwidth,maxheight=0.42\textheight]}
-\blank[small]
+\startCallout
+\bf Everyday Commands:\crlf
+\Important{git alp status} — inspect tracked fonts, diagrams, authors, and SHA-256 checksums.\crlf
+\Important{git alp sync} — verify and hydrate lightweight binary exports locally.\crlf
+\Important{python3 build.py -{}-watch} — rebuild only affected PDF targets on every save. ✨
+\stopCallout
 
-Edit any chapter and run \Important{python3 build.py -{}-watch} to rebuild only the affected outputs automatically. ✨
+\section{References}
+\placelistofpublications[criterium=all]

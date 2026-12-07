@@ -1,14 +1,10 @@
-% preface.ctx — English preface sample
+% preface.ctx — English Preface & Interactive Table of Contents
 
 \fancysubject{Preface 📖🚀}
 
-Hello dear friend! 👋
+Welcome to \Important{ConTeXt AdvancedKit} — a structured, multilingual \ConTeXt\ LMTX publishing template built for real books, technical guides, and bilingual editions \cite[hagen2025context].
 
-This is a short sample preface for testing the \ConTeXt\ 📦 template.
-In this project, we use color emoji fallbacks like 😀😍🌍 alongside variable fonts to keep typography crisp and expressive.
-We hope this \Important{template} will be an enjoyable ✨ and inspiring 💡 starting point for your books and documents.
+Every page in this specimen is compiled from one shared layout paired with tag-selected typography: variable fonts (Alan Sans for screen, Lora for print, Vazirmatn and Parastoo for Persian RTL \cite[rastikerdar2022vazirmatn]), full-color emoji fallbacks 😀✨🌍, vector symbols, mathematics, and cryptographic binary asset ledgers via \Important{git alp} \cite[seyalco2026alp].
 
-Wishing you success 🌟\\
-The Development Team ❤️
-
-\page
+\section{Contents}
+\placecontent[criterium=all]

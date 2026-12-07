@@ -24,7 +24,10 @@
 \definecolor[ColImportant]     [c=0, m=0.70, y=0.85, k=0.05]   % Vibrant vermilion for important highlights
 
 % ----- Setups.ctx -----
-\definecolor[ColHashtag]       [c=0.55, m=0.15, y=0.85, k=0.10] % Modern jade green for hashtags
+\definecolor[ColHashtag]           [c=0.55, m=0.15, y=0.85, k=0.10] % Modern jade green for hashtags
 \definecolor[ColItemizeHorizontal] [c=0.75, m=0.25, y=0.30, k=0.10] % Teal gray for horizontal item lists
+\definecolor[ColCardBg]            [c=0.04, m=0.02, y=0.01, k=0.02] % Subtle cool paper tint for callouts
+\definecolor[ColCardBorder]        [c=0.72, m=0.22, y=0, k=0.15]    % Royal blue accent border
+\definecolor[ColTableHeader]       [c=0.08, m=0.04, y=0.01, k=0.04] % Soft table header fill
 
 

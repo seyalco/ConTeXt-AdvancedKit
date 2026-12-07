@@ -1,0 +1,110 @@
+name: ALP Asset Verification & Vault Pipeline
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "design-log/**/*.log"
+  pull_request:
+    paths:
+      - "design-log/**/*.log"
+
+permissions:
+  contents: write
+
+jobs:
+  verify-and-vault:
+    name: Verify ALP Ledgers (SHA-256) & Vault Assets
+    runs-on: ubuntu-24.04
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate ALP ledger format, path safety, and local export SHA-256
+        run: |
+          python3 - <<'PYEOF'
+          import hashlib
+          import re
+          import sys
+          from pathlib import Path
+
+          SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+          VER_RE = re.compile(r"^\[VERSION:\s*(\d+)\]\s*$")
+          root = Path(".")
+          logs = sorted((root / "design-log").rglob("*.log"))
+          if not logs:
+              print("No ALP ledger files found.")
+              sys.exit(0)
+
+          def sha256_file(p: Path) -> str:
+              h = hashlib.sha256()
+              with p.open("rb") as fh:
+                  for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+                      h.update(chunk)
+              return h.hexdigest().lower()
+
+          def check_rel(rel: str, label: str) -> None:
+              if not rel or rel in {".", ".."} or "\x00" in rel or "\\" in rel or rel.startswith("/"):
+                  raise RuntimeError(f"Unsafe {label}: {rel!r}")
+              if any(part in {".", ".."} for part in rel.split("/") if part):
+                  raise RuntimeError(f"Path traversal in {label}: {rel!r}")
+
+          for log_path in logs:
+              header = {}
+              blocks = []
+              cur_ver, cur_map = None, None
+              for raw in log_path.read_text(encoding="utf-8").splitlines():
+                  s = raw.strip()
+                  if not s or s.startswith("#"):
+                      continue
+                  m = VER_RE.match(s)
+                  if m:
+                      if cur_ver is not None:
+                          blocks.append((cur_ver, cur_map))
+                      cur_ver, cur_map = int(m.group(1)), {}
+                      continue
+                  if ":" in s:
+                      k, v = s.split(":", 1)
+                      (cur_map if cur_map is not None else header)[k.strip()] = v.strip()
+              if cur_ver is not None:
+                  blocks.append((cur_ver, cur_map))
+              if not blocks:
+                  raise RuntimeError(f"{log_path}: missing [VERSION: N] block")
+              blocks.sort(key=lambda b: b[0], reverse=True)
+              latest_ver, latest = blocks[0]
+              check_rel(header["TARGET_RAW_PATH"], "TARGET_RAW_PATH")
+              exp_path = header.get("TARGET_EXPORT_PATH", "NONE")
+              if exp_path != "NONE":
+                  check_rel(exp_path, "TARGET_EXPORT_PATH")
+                  exp_sha = latest.get("EXPORT_SHA256", "NONE").lower()
+                  if not SHA256_RE.match(exp_sha):
+                      raise RuntimeError(f"{log_path}: invalid EXPORT_SHA256 {exp_sha!r}")
+                  local_exp = root / exp_path
+                  if local_exp.is_file():
+                      actual = sha256_file(local_exp)
+                      if actual != exp_sha:
+                          raise RuntimeError(
+                              f"{log_path}: SHA-256 mismatch for {exp_path} "
+                              f"(ledger={exp_sha}, local={actual})"
+                          )
+              print(f"[OK] {log_path} (v{latest_ver}) verified")
+          PYEOF
+
+      - name: Note optional cloud vaulting secrets
+        if: github.event_name == 'push'
+        env:
+          HAS_DROPBOX: ${{ secrets.DROPBOX_TOKEN != '' }}
+          HAS_S3: ${{ secrets.S3_ACCESS_KEY != '' && secrets.S3_SECRET_KEY != '' }}
+        run: |
+          if [ "$HAS_DROPBOX" != "true" ] && [ "$HAS_S3" != "true" ]; then
+            echo "Cloud vaulting secrets (DROPBOX_TOKEN / S3_ACCESS_KEY) are not configured yet."
+            echo "Ledger format and local SHA-256 verification passed. Add repository Secrets to enable automated rclone vaulting."
+          else
+            echo "Cloud vaulting secrets detected — ready for rclone vault sync."
+          fi

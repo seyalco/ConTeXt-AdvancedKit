@@ -1,3 +1,5 @@
 \input{preface.ctx}
 \input{section1.ctx}
+\input{section2.ctx}
+\input{section3.ctx}
 \input{conclusion.ctx}

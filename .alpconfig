@@ -1,0 +1,10 @@
+# Asset Ledger Protocol (git-alp) — Project Configuration
+# Documentation: https://seyalco.github.io/Asset-Ledger-Protocol/
+# No secrets belong in this file; personal credentials live in ~/.alp/config (mode 0600).
+
+DESIGN_LOG_DIR=design-log
+MAX_BACKUPS=3
+ALLOWED_ACTORS=seyalco,github-actions[bot]
+RAW_REMOTE=dropbox:context-advancedkit/raw
+EXPORT_REMOTE=s3:context-advancedkit/exported
+DEFAULT_PERSONAL_REMOTE=my-dropbox:context-advancedkit-staging

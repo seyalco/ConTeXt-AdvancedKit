@@ -1,14 +1,19 @@
-% conclusion.ctx — صفحهٔ پایانی همراه با نمودار معماری و بلوک چپ‌به‌راست
+% conclusion.ctx — فصل پایانی: مدیریت باینری‌ها با git alp و مراجع
 
-\صفحه
-\عنوان‌زیبا{چرخهٔ ساخت در یک نگاه}
+\فصل{مدیریت فایل‌های باینری با git alp و مراجع}
 
-پوشه‌های \مهم{section}، \مهم{setups} و \مهم{sources} بر اساس برچسب‌های فعال انتخاب و در پوشهٔ ایزوله کامپایل می‌شوند:
+فایل‌های باینری حجیم مانند تصاویر لایه‌باز، نمودارهای باکیفیت و فونت‌های شخص ثالث به‌سرعت تاریخچهٔ گیت را سنگین می‌کنند. \مهم{کیت پیشرفتهٔ ConTeXt} از پروتکل \مهم{Asset Ledger Protocol (git alp)} \cite[seyalco2026alp] پشتیبانی می‌کند تا در گیت تنها دفترکل‌های متنی سبک در پوشهٔ \مهم{design-log} ذخیره شوند و صحت هر فایل با \مهم{SHA-256} تضمین گردد.
 
-\blank[small]
-\midaligned{\externalfigure[diagram1.png][width=0.86\textwidth,maxheight=0.42\textheight]}
-\blank[small]
-
+\شروع‌نکته
 \شروع‌چپ‌چین
-Run \Important{python3 build.py -{}-watch} to rebuild only affected PDF targets on every edit.
+\bf Everyday Commands:\crlf
+\Important{git alp status} — inspect tracked fonts, figures, authors & SHA-256 digests.\crlf
+\Important{git alp sync} — verify and hydrate lightweight binary exports locally.\crlf
+\Important{python3 build.py -{}-watch} — rebuild only affected PDFs on every save.
+\پایان‌چپ‌چین
+\پایان‌نکته
+
+\بخش{مراجع}
+\شروع‌چپ‌چین
+\placelistofpublications[criterium=all]
 \پایان‌چپ‌چین

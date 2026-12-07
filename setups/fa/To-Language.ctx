@@ -64,6 +64,11 @@
    {\startitemgroup[Mypoem]#1\stopitemgroup}
 \def\مصراع{\hemistich}
 
+%%Callout
+\protected\def\شروع‌نکته#1\پایان‌نکته%
+   {\startCallout #1 \stopCallout}
 
 %%Other Commons:
 \def\صفحه{\page}
+\def\فصل{\chapter}
+\def\بخش{\section}

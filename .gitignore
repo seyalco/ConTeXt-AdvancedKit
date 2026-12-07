@@ -1,5 +1,7 @@
-# Ignore .log files anywhere
+# Ignore TeX .log files anywhere, EXCEPT Asset Ledger Protocol ledgers in design-log/
 *.log
+!design-log/
+!design-log/**/*.log
 
 # Ignore .tuc files anywhere
 *.tuc
@@ -7,18 +9,27 @@
 # Ignore .emacs-session folder inside Description/
 .emacs-session
 
-#Ignore Backups folder
+# Ignore Backups folder
 Backups
 
 # Ignore Emacs backup files
 *~
 
-# Generated snapshots, PDFs and Python caches
+# Generated snapshots, PDFs, release staging, and Python caches
 .build/
 /outputs/*
 !/outputs/.gitkeep
+dist-release/
 __pycache__/
 *.pyc
+
+# Asset Ledger Protocol (git alp) local raw downloads
+Downloaded_Assets/
+
+# Astro documentation site build artifacts
+site/node_modules/
+site/dist/
+site/.astro/
 
 # PDFs left by earlier versions
 /Outputs/

@@ -1,0 +1,19 @@
+# ==============================================================================
+# ASSET LEDGER PROTOCOL (ALP) - ASSET LOG
+# ==============================================================================
+TARGET_RAW_PATH: sources/FontCollection/Emoji_font/m-Twemoji.Mozilla.ttf
+TARGET_EXPORT_PATH: sources/FontCollection/Emoji_font/m-Twemoji.Mozilla.ttf
+LAST_APPROVER: @seyalco
+
+# ==============================================================================
+# VERSION HISTORY
+# ==============================================================================
+
+[VERSION: 1]
+DATE: 2026-12-07 16:00:00 UTC
+AUTHOR: @seyalco (ConTeXt AdvancedKit Maintainers)
+RAW_SHA256: 6d90152ee0d29e82fe2a87793af5aa4b7ad13e6538360889e141e81ed299ee8e
+EXPORT_SHA256: 6d90152ee0d29e82fe2a87793af5aa4b7ad13e6538360889e141e81ed299ee8e
+RAW_URL: dropbox:context-advancedkit/raw/sources/FontCollection/Emoji_font/m-Twemoji.Mozilla.ttf
+EXPORT_URL: s3:context-advancedkit/exported/sources/FontCollection/Emoji_font/m-Twemoji.Mozilla.ttf
+NOTE: Twemoji Mozilla COLR color emoji fallback font (CC-BY-4.0 / Apache-2.0).

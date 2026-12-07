@@ -24,7 +24,10 @@
 \definecolor[ColImportant]  [h=E6953B]  % Warm golden-orange for highlights
 
 % Setups.ctx:
-\definecolor[ColHashtag]  [h=4A993B] 
-\definecolor[ColItemizeHorizontal] [h=E4191B] 
+\definecolor[ColHashtag]           [h=4A993B]
+\definecolor[ColItemizeHorizontal] [h=E4191B]
+\definecolor[ColCardBg]            [h=262E3D]
+\definecolor[ColCardBorder]        [h=5AA9D6]
+\definecolor[ColTableHeader]       [h=2D384B]
 
 

@@ -1,0 +1,44 @@
+---
+title: ConTeXt AdvancedKit
+description: Multilingual ConTeXt LMTX book & document starter kit — English LTR & Persian RTL, variable fonts, color emoji, tag-driven builds, and git alp binary asset ledgers.
+template: splash
+hero:
+  tagline: Write once, publish in every language and format — English LTR & Persian RTL books, dark screen slides, print A5 editions, variable fonts, color emoji, and git alp binary asset ledgers.
+  actions:
+    - text: Quick Start (60s)
+      link: /ConTeXt-AdvancedKit/getting-started/quickstart/
+      icon: right-arrow
+      variant: primary
+    - text: Download Sample PDFs & Kit
+      link: https://github.com/seyalco/ConTeXt-AdvancedKit/releases/latest
+      icon: external
+      variant: secondary
+    - text: Binary Assets with git alp
+      link: /ConTeXt-AdvancedKit/guides/asset-ledger-alp/
+      variant: minimal
+---
+
+import { Card, CardGrid } from "@astrojs/starlight/components";
+
+<img
+  src="/ConTeXt-AdvancedKit/preview-showcase.png"
+  alt="Four compiled PDF editions: English & Persian, Dark Screen S4 and Print A5"
+  class="showcase-banner"
+/>
+
+## Built for Real Multilingual Publishing
+
+<CardGrid>
+  <Card title="English LTR & Persian RTL Native" icon="translate">
+    First-class bidirectional typesetting, ZWNJ shaping, Persian numerals (۱، ۲، ۳), mirrored cover layouts, and localized theorem/figure captions out of the box.
+  </Card>
+  <Card title="Component-Local Tag Folders" icon="setting">
+    Keep shared chapters and layouts in parent folders and isolate only real differences inside `en/`, `fa/`, `screen/`, `printed/`, `s4/`, and `a5/` subfolders.
+  </Card>
+  <Card title="Zero-Bloat Binaries with git alp" icon="document">
+    Track third-party fonts, layered `.kra`/`.xcf` illustrations, and diagrams via cryptographic `SHA-256` ledgers in `design-log/` — zero Git LFS lock-in.
+  </Card>
+  <Card title="One Python Script, Zero Dependencies" icon="rocket">
+    Run `python3 build.py` interactively or in CI (`--all`, `--target`, `--tags`, `--watch`) using only the Python 3.10+ standard library.
+  </Card>
+</CardGrid>

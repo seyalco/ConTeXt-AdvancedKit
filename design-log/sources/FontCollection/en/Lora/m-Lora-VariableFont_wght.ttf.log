@@ -1,0 +1,19 @@
+# ==============================================================================
+# ASSET LEDGER PROTOCOL (ALP) - ASSET LOG
+# ==============================================================================
+TARGET_RAW_PATH: sources/FontCollection/en/Lora/m-Lora-VariableFont_wght.ttf
+TARGET_EXPORT_PATH: sources/FontCollection/en/Lora/m-Lora-VariableFont_wght.ttf
+LAST_APPROVER: @seyalco
+
+# ==============================================================================
+# VERSION HISTORY
+# ==============================================================================
+
+[VERSION: 1]
+DATE: 2026-12-07 16:00:00 UTC
+AUTHOR: @seyalco (ConTeXt AdvancedKit Maintainers)
+RAW_SHA256: 53c6817f76828af08d49cb77c9894cb698c929e17ff2c2d81aa34c86e2524c1f
+EXPORT_SHA256: 53c6817f76828af08d49cb77c9894cb698c929e17ff2c2d81aa34c86e2524c1f
+RAW_URL: dropbox:context-advancedkit/raw/sources/FontCollection/en/Lora/m-Lora-VariableFont_wght.ttf
+EXPORT_URL: s3:context-advancedkit/exported/sources/FontCollection/en/Lora/m-Lora-VariableFont_wght.ttf
+NOTE: Lora variable weight serif font (OFL) for English print A5 edition.
